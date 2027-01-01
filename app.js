@@ -2,6 +2,7 @@ const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const root = document.documentElement;
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const track = (...e) => window.gtag?.('event', ...e);
 const press = (buttons, on) => buttons.forEach((b) => b.setAttribute('aria-pressed', b === on));
 
 /* ---------- 버티포트 타일의 작은 지도 ---------- */
@@ -183,6 +184,7 @@ function show(next) {
   const menu = $('.bar-top nav a');
   next ? menu.setAttribute('aria-current', 'true') : menu.removeAttribute('aria-current');
   if (next) {
+    track('select_content', { content_type: 'project', content_id: next.id });
     scrollTo({ top: 0, behavior: 'instant' });
     $('h2', next).focus({ preventScroll: true });
     if (next.id === 'vertiport') playMap();
@@ -290,6 +292,7 @@ topicBtns.forEach((b) => b.addEventListener('click', () => {
 $$('.print').forEach((b) => b.addEventListener('click', () => print()));
 let undoPrint = [];
 addEventListener('beforeprint', () => {
+  track('print');
   const was = { age: sim.age.value, area: sim.area.value, floor: sim.floor.value };
   const topic = topicBtns.find((b) => b.getAttribute('aria-pressed') === 'true');
   const folded = $$('details:not([open])');
