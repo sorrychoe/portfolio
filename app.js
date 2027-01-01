@@ -59,7 +59,7 @@ function drawMap() {
     ctx.fill();
   });
   const grow = Math.max(0, (t - 0.8) / 0.2);
-  ctx.fillStyle = paper ? '#003c9e' : '#ffd02e';
+  ctx.fillStyle = paper ? '#173f85' : '#ffd02e';
   for (const [x, y] of MAP.sites) {
     ctx.beginPath();
     ctx.arc(x * k, y * k, Math.max(2.2, k * 5) * grow, 0, TAU);
